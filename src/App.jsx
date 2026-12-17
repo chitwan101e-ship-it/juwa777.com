@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -15,11 +15,87 @@ export default function WebsiteLiveStarter() {
   const [playNowColor, setPlayNowColor] = useState("#dc2626"); // Default red
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [playNowOpen, setPlayNowOpen] = useState(false);
+  const [relayCount, setRelayCount] = useState(1);
+  const [urgencyAdOpen, setUrgencyAdOpen] = useState(true);
+  const [urgencyAdHeight, setUrgencyAdHeight] = useState(0);
+  const [offerRemaining, setOfferRemaining] = useState(2 * 60 * 60 * 1000);
+  const [offerGames] = useState(() => {
+    const games = [
+      "7 Burning HOT.png",
+      "7 Crystal Clovers.png",
+      "45 President.png",
+      "777 Jackpot Inferno.png",
+      "777 Lucky.png",
+      "Big Bass Bonzana.png",
+      "Black & White Double.png",
+      "Bonus Hot 7's.png",
+      "Buffalo Keno.png",
+      "Cash Cow.png",
+      "Cash Zone.png",
+      "Cherry Valentine.png",
+      "Deep Sea.png",
+      "Deep Sea Predator.png",
+      "Diamond Riches.png",
+      "Dragon Treasure.png",
+      "Epic Summer.png",
+      "Epic Vault.png",
+      "Farm Life.png",
+      "Fortune Lion.png",
+      "Fruit Mary.png",
+      "Glitz.png",
+      "Happy Fishing.png",
+      "Hex Gems.png",
+      "Hexa Keno.png",
+      "Huge Cash.png",
+      "King Kong's Rampage.png",
+      "Life of Luxury.png",
+      "Loteria Don.png",
+      "Mega Money Machine.png",
+      "Megaball Deluxe.png",
+      "Megs 10x Pay.png",
+      "Moolah Bingo.png",
+      "Oh my Girls.png",
+      "Perfect Purple Jackpots.png",
+      "Rainbow Riches.png",
+      "Simple Triple.png",
+      "Spin Golden Wheel.png",
+      "Super Stars.png",
+      "Superball Keno.png",
+      "Wild Royale Gold.png",
+      "Wild West.png",
+    ];
+    const pool = [...games];
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool;
+  });
+  const urgencyAdRef = useRef(null);
 
   // Hide the static HTML disclaimer once React header mounts (avoids duplicate bars)
   useEffect(() => {
     const el = document.getElementById("compliance-disclaimer");
     if (el) el.style.display = "none";
+  }, []);
+
+  // Mid-page scroll flips the Relay badge between 1 and 2
+  useEffect(() => {
+    const updateRelayCount = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      let next = 1;
+      if (max > 0) {
+        const progress = y / max;
+        if (progress >= 0.18 && progress <= 0.85) {
+          next = Math.floor(y / 480) % 2 === 0 ? 1 : 2;
+        }
+      }
+      setRelayCount((prev) => (prev === next ? prev : next));
+    };
+    updateRelayCount();
+    window.addEventListener("scroll", updateRelayCount, { passive: true });
+    return () => window.removeEventListener("scroll", updateRelayCount);
   }, []);
 
   // Metadata configuration for each route
@@ -112,7 +188,58 @@ export default function WebsiteLiveStarter() {
 
   // Path-based router for clean URLs (e.g., /home instead of /#home)
   const [route, setRoute] = useState("home");
-  
+  const showUrgencyAd = urgencyAdOpen && route !== "giveaway" && route !== "giveaway-claim";
+
+  useEffect(() => {
+    if (!showUrgencyAd) {
+      setUrgencyAdHeight(0);
+      return;
+    }
+    const el = urgencyAdRef.current;
+    if (!el) return;
+    const update = () => setUrgencyAdHeight(el.offsetHeight);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [showUrgencyAd]);
+
+  useEffect(() => {
+    const storageKey = "juwa-offer-ends";
+    const freshEnd = () => Date.now() + (2 * 60 * 60 + 15 * 60) * 1000;
+    const readEnd = () => {
+      try {
+        const stored = Number(sessionStorage.getItem(storageKey));
+        if (stored > Date.now()) return stored;
+      } catch {
+        /* private mode can block storage */
+      }
+      const end = freshEnd();
+      try { sessionStorage.setItem(storageKey, String(end)); } catch { /* ignore */ }
+      return end;
+    };
+    let endsAt = readEnd();
+    const tick = () => {
+      let left = endsAt - Date.now();
+      if (left <= 0) {
+        endsAt = Date.now() + 45 * 60 * 1000;
+        try { sessionStorage.setItem(storageKey, String(endsAt)); } catch { /* ignore */ }
+        left = endsAt - Date.now();
+      }
+      setOfferRemaining(left);
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const offerIconLoop = [...offerGames, ...offerGames];
+  const offerClock = [
+    String(Math.floor(offerRemaining / 3600000)).padStart(2, "0"),
+    String(Math.floor((offerRemaining % 3600000) / 60000)).padStart(2, "0"),
+    String(Math.floor((offerRemaining % 60000) / 1000)).padStart(2, "0"),
+  ].join(":");
+
   // Update meta tags when route changes
   useEffect(() => {
     const metadata = pageMetadata[route] || pageMetadata['home'];
@@ -1318,6 +1445,11 @@ export default function WebsiteLiveStarter() {
                     Download Juwa 777 App Guide
                   </a>
                 </li>
+                <li>
+                  <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">
+                    How to Login to Juwa777
+                  </a>
+                </li>
               </ul>
             </CardContent>
           </Card>
@@ -1705,8 +1837,9 @@ export default function WebsiteLiveStarter() {
             <ul className="space-y-2">
               <li>
                 <a 
-                  href="/faq#juwa777-login" 
-                  onClick={(e) => { e.preventDefault(); navigate('faq'); setTimeout(() => { const el = document.getElementById('juwa777-login'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }}
+                  href="https://www.juwa3x.com/journal/juwa777-download-guide"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-red-600 hover:text-red-700 underline"
                 >
                   How to Login to Juwa777
@@ -4215,7 +4348,7 @@ export default function WebsiteLiveStarter() {
                     </ul>
                   </div>
                   <div className="mt-4">
-                    <a href="/blog-download-juwa-777" onClick={(e) => { e.preventDefault(); navigate('blog-download-juwa-777'); }} className="text-red-600 hover:text-red-700 underline">Download Juwa 777 app</a> | <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="text-red-600 hover:text-red-700 underline">Get login help</a>
+                    <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">How to Login to Juwa777</a> | <a href="/blog-download-juwa-777" onClick={(e) => { e.preventDefault(); navigate('blog-download-juwa-777'); }} className="text-red-600 hover:text-red-700 underline">Download Juwa 777 app</a> | <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="text-red-600 hover:text-red-700 underline">Get login help</a>
                   </div>
                 </section>
 
@@ -4427,7 +4560,7 @@ export default function WebsiteLiveStarter() {
         )}
       </header>
 
-      <div className="bg-gray-50 dark:bg-neutral-950 transition-colors pt-[108px]">
+      <div className="bg-gray-50 dark:bg-neutral-950 transition-colors pt-[108px]" style={urgencyAdHeight ? { paddingBottom: urgencyAdHeight } : undefined}>
         <main className="w-full">
           <div className="rounded-2xl shadow-sm border border-neutral-200/60 dark:border-neutral-800/60 bg-white dark:bg-neutral-900">
             {route === 'home' && <HomePage />}
@@ -4515,7 +4648,10 @@ export default function WebsiteLiveStarter() {
 
       {/* Floating Social Icons - hidden on giveaway so they don't cover the form */}
       {route !== "giveaway" && route !== "giveaway-claim" && (
-      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex flex-col gap-2 md:gap-3">
+      <div
+        className="fixed right-4 md:right-6 z-50 flex flex-col gap-2 md:gap-3"
+        style={{ bottom: urgencyAdHeight ? urgencyAdHeight + 16 : 24 }}
+      >
         {/* Messenger Icon */}
         <a
           href="https://www.facebook.com/share/1Bie9cjV6W/?mibextid=wwXIfr"
@@ -4550,46 +4686,84 @@ export default function WebsiteLiveStarter() {
           <span className="absolute inset-0 rounded-full bg-[#40B3E0] animate-ping opacity-30"></span>
         </a>
 
-        {/* WhatsApp Icon */}
-        <a
-          href="https://wa.me/12148986431?s=t"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-white dark:bg-neutral-800 rounded-full p-1.5 md:p-2 shadow-xl md:shadow-2xl hover:shadow-[#25D366]/50 transition-all duration-300 hover:scale-110 active:scale-95 group border border-[#25D366] md:border-2 relative"
-          aria-label="Chat with us on WhatsApp"
-        >
-          <img 
-            src="/whatsapp.svg" 
-            alt="WhatsApp" 
-            className="w-8 h-8 md:w-10 md:h-10 group-hover:scale-105 transition-transform duration-300"
-          />
-          {/* Pulse animation */}
-          <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-30"></span>
-        </a>
-
         {/* Relay Icon */}
         <a
           href="https://www.thejuwabros.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-white dark:bg-neutral-800 rounded-full p-1.5 md:p-2 shadow-xl md:shadow-2xl hover:shadow-[#8d63ff]/50 transition-all duration-300 hover:scale-110 active:scale-95 group border border-[#8d63ff] md:border-2 relative"
+          className="bg-white dark:bg-neutral-800 rounded-full p-1.5 md:p-2 shadow-xl md:shadow-2xl hover:shadow-[#1B93FF]/50 transition-all duration-300 hover:scale-110 active:scale-95 group border border-[#1B93FF] md:border-2 relative"
           aria-label="Chat with us on Relay"
         >
-          <img 
-            src="/favicon.svg" 
-            alt="Relay" 
+          <img
+            src="/relay-chat.svg"
+            alt="Relay"
             className="w-8 h-8 md:w-10 md:h-10 group-hover:scale-105 transition-transform duration-300"
           />
+          <span className="absolute -top-1 -right-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-[#FF3B30] text-[11px] font-bold leading-none text-white shadow-md">
+            {relayCount}
+          </span>
           {/* Pulse animation */}
-          <span className="absolute inset-0 rounded-full bg-[#8d63ff] animate-ping opacity-30"></span>
+          <span className="absolute inset-0 rounded-full bg-[#1B93FF] animate-ping opacity-30"></span>
         </a>
 
       </div>
       )}
 
+      {showUrgencyAd && (
+        <div ref={urgencyAdRef} className="fixed bottom-0 inset-x-0 z-40">
+          <div className="relative flex h-[62px] w-full items-center overflow-hidden bg-[#120308] shadow-[0_-8px_24px_rgba(0,0,0,0.55)] md:h-[68px]">
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center">
+              <div className="offer-marquee flex items-center">
+                {offerIconLoop.map((game, index) => (
+                  <img
+                    key={`${game}-${index}`}
+                    src={`/Games/${game}`}
+                    alt=""
+                    className="mx-1 h-10 w-auto shrink-0 rounded-md md:mx-1.5 md:h-12"
+                  />
+                ))}
+              </div>
+            </div>
+            <a
+              href="https://www.thejuwabros.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 flex h-full w-full items-center"
+            >
+              <div className="offer-copy flex h-full w-[58%] flex-col justify-center bg-[#120308] px-2.5 md:w-[400px] md:px-5">
+                <div className="text-[13px] font-black uppercase leading-none tracking-wide text-white md:text-lg">Limited Time Offer</div>
+                <div className="mt-0.5 text-[11px] font-semibold leading-tight text-white md:text-[13px]">Don't miss the opportunity to grab your free credits.</div>
+                <div className="mt-0.5 text-[11px] font-bold text-amber-200 md:text-xs">
+                  Ends in <span className="offer-clock tabular-nums tracking-widest">{offerClock}</span>
+                </div>
+              </div>
+              <span className="ml-auto mr-7 inline-flex rounded-md bg-red-600 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg md:mr-8 md:px-5 md:py-2 md:text-sm">
+                Claim Now
+              </span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setUrgencyAdOpen(false)}
+              className="absolute right-1.5 top-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-black text-white hover:bg-neutral-800"
+              aria-label="Close offer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       <PlayNowModal open={playNowOpen} onClose={() => setPlayNowOpen(false)} />
 
-      <style>{` :root { --accent: hsl(${accentHue} 84% 56%); } `}</style>
+      <style>{`
+        :root { --accent: hsl(${accentHue} 84% 56%); }
+        @keyframes offerMarquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .offer-marquee { animation: offerMarquee 36s linear infinite; }
+        .offer-copy, .offer-clock { text-shadow: 0 1px 2px rgba(0,0,0,0.45); }
+      `}</style>
     </div>
   );
 }
