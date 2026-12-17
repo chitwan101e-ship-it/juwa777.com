@@ -1791,7 +1791,7 @@ export default function WebsiteLiveStarter() {
         {/* Introduction */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
           <p className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            Get ready to experience the ultimate social casino gaming platform with Juwa 777. This comprehensive guide will walk you through downloading and installing the latest version of the Juwa 777 application on both Android and iOS devices. Whether you're a first-time user or looking to update to the newest release, we've got you covered with detailed, step-by-step instructions.
+            Get ready to experience the ultimate social casino gaming platform with Juwa 777. This comprehensive guide will walk you through <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">downloading and installing the latest version of the Juwa 777 application</a> on both Android and iOS devices. Whether you're a first-time user or looking to update to the newest release, we've got you covered with detailed, step-by-step instructions.
           </p>
         </div>
 
@@ -1923,7 +1923,7 @@ export default function WebsiteLiveStarter() {
           <Card className="border border-neutral-200/60 dark:border-neutral-800/60">
             <CardContent className="p-6">
               <p className="text-neutral-700 dark:text-neutral-300 mb-4 leading-relaxed">
-                For iOS users, the installation process follows a similar pattern but with platform-specific considerations. Download the iOS version directly from our official website. After downloading, you may need to manually trust the application in your iPhone's Settings under General, then Device Management or Profiles & Device Management. Follow the on-screen prompts to complete the installation and begin your gaming journey.
+                For iOS users, the installation process follows a similar pattern but with platform-specific considerations. <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">Download the iOS version</a> directly from our official website. After downloading, you may need to manually trust the application in your iPhone's Settings under General, then Device Management or Profiles & Device Management. Follow the on-screen prompts to complete the installation and begin your gaming journey.
               </p>
               
               {/* iOS Installation Video */}
@@ -1968,7 +1968,7 @@ export default function WebsiteLiveStarter() {
             Android Installation Process
           </h2>
           <p className="text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">
-            Installing Juwa 777 on your device is straightforward and secure when downloaded from our official source. Follow these detailed steps to get started with the latest version of the application.
+            Installing Juwa 777 on your device is straightforward and secure when you follow the <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">how to download Juwa 777</a> steps from our official source. Follow these detailed steps to get started with the latest version of the application.
           </p>
 
           {/* Step 1 */}
@@ -1984,7 +1984,7 @@ export default function WebsiteLiveStarter() {
                     Download the APK File
                   </h3>
                   <p className="text-neutral-700 dark:text-neutral-300 mb-4 leading-relaxed">
-                    Click the download button provided on this page to obtain the latest version of the Juwa 777 APK file. Ensure you're downloading from our official website to guarantee you receive the authentic, verified application. The download typically takes just a few moments depending on your internet connection speed.
+                    Click the download button provided on this page to obtain the latest version of the Juwa 777 APK file. Ensure you're <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">downloading from our official website</a> to guarantee you receive the authentic, verified application. The download typically takes just a few moments depending on your internet connection speed.
                   </p>
                   <div className="mt-4">
                     <Button 
@@ -2228,7 +2228,7 @@ export default function WebsiteLiveStarter() {
         {/* Introduction */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
           <p className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            Juwa 777 offers generous bonus opportunities designed to enhance your gaming experience and maximize your bankroll. Whether you're a new player looking to get started or a returning member seeking additional value, understanding the available bonuses and their terms is essential for making the most of your gameplay. This comprehensive guide covers all the bonus offers, how they work, and what you need to know about wagering requirements.
+            Juwa 777 offers generous bonus opportunities designed to enhance your gaming experience and maximize your bankroll. Whether you're a new player looking to <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">get started</a> or a returning member seeking additional value, understanding the available bonuses and their terms is essential for making the most of your gameplay. This comprehensive guide covers all the bonus offers, how they work, and what you need to know about wagering requirements.
           </p>
         </div>
 
@@ -2864,7 +2864,7 @@ export default function WebsiteLiveStarter() {
         {/* Introduction */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
           <p className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            After successfully downloading and installing the Juwa 777 app, you may encounter some common issues or want to optimize your experience for the best performance. This comprehensive troubleshooting guide covers the most frequent problems users face, along with proven solutions and optimization tips to ensure smooth gameplay and maximum enjoyment of your Juwa 777 experience.
+            After successfully <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">downloading and installing the Juwa 777 app</a>, you may encounter some common issues or want to optimize your experience for the best performance. This comprehensive troubleshooting guide covers the most frequent problems users face, along with proven solutions and optimization tips to ensure smooth gameplay and maximum enjoyment of your Juwa 777 experience.
           </p>
         </div>
 
@@ -2911,7 +2911,7 @@ export default function WebsiteLiveStarter() {
                 <ul className="text-sm text-orange-800 dark:text-orange-200 space-y-1 list-disc list-inside">
                   <li>Check available storage space (app requires at least 100MB free)</li>
                   <li>Verify your Android version is 7.0 or higher</li>
-                  <li>Delete the corrupted APK and download a fresh copy from the official source</li>
+                  <li>Delete the corrupted APK and <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="underline font-semibold">download a fresh copy</a> from the official source</li>
                   <li>Clear your device's cache and try again</li>
                   <li>Restart your device and attempt installation once more</li>
                 </ul>
@@ -3486,7 +3486,7 @@ export default function WebsiteLiveStarter() {
                 And the journey is not over yet. Juwa777 continues to grow and evolve, bringing new games and features to players across the United States.
               </p>
               <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                Check out Juwa777 today and be part of the next chapter of Juwa's story.
+                <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">Check out Juwa777 today</a> and be part of the next chapter of Juwa's story.
               </p>
             </CardContent>
           </Card>
@@ -3633,7 +3633,7 @@ export default function WebsiteLiveStarter() {
         {/* Introduction */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
           <p className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            Juwa2, also known as Juwa2.0, is a popular social gaming platform that offers an extensive collection of casino-style games including slots, fish shooting games, and keno. This guide covers how to get started, plus platform features, games, and promotions.
+            Juwa2, also known as Juwa2.0, is a popular social gaming platform that offers an extensive collection of casino-style games including slots, fish shooting games, and keno. This guide covers <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">how to get started</a>, plus platform features, games, and promotions.
           </p>
         </div>
 
@@ -4732,7 +4732,7 @@ export default function WebsiteLiveStarter() {
             >
               <div className="offer-copy flex h-full w-[58%] flex-col justify-center bg-[#120308] px-2.5 md:w-[400px] md:px-5">
                 <div className="text-[13px] font-black uppercase leading-none tracking-wide text-white md:text-lg">Limited Time Offer</div>
-                <div className="mt-0.5 text-[11px] font-semibold leading-tight text-white md:text-[13px]">Don't miss the opportunity to grab your free credits.</div>
+                <div className="mt-0.5 text-[11px] font-semibold leading-tight text-white md:text-[13px]">Don't miss the opportunity to grab your welcome bonus.</div>
                 <div className="mt-0.5 text-[11px] font-bold text-amber-200 md:text-xs">
                   Ends in <span className="offer-clock tabular-nums tracking-widest">{offerClock}</span>
                 </div>
