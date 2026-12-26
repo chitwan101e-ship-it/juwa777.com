@@ -10,6 +10,47 @@ import GiveawayPage from "@/components/GiveawayPage";
 import GiveawayWinnerClaimPage from "@/components/GiveawayWinnerClaimPage";
 import PlayNowModal from "@/components/PlayNowModal";
 
+function OfferClock() {
+  const [remaining, setRemaining] = useState(2 * 60 * 60 * 1000);
+
+  useEffect(() => {
+    const storageKey = "juwa-offer-ends";
+    const freshEnd = () => Date.now() + (2 * 60 * 60 + 15 * 60) * 1000;
+    const readEnd = () => {
+      try {
+        const stored = Number(sessionStorage.getItem(storageKey));
+        if (stored > Date.now()) return stored;
+      } catch {
+        /* private mode can block storage */
+      }
+      const end = freshEnd();
+      try { sessionStorage.setItem(storageKey, String(end)); } catch { /* ignore */ }
+      return end;
+    };
+    let endsAt = readEnd();
+    const tick = () => {
+      let left = endsAt - Date.now();
+      if (left <= 0) {
+        endsAt = Date.now() + 45 * 60 * 1000;
+        try { sessionStorage.setItem(storageKey, String(endsAt)); } catch { /* ignore */ }
+        left = endsAt - Date.now();
+      }
+      setRemaining(left);
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const clock = [
+    String(Math.floor(remaining / 3600000)).padStart(2, "0"),
+    String(Math.floor((remaining % 3600000) / 60000)).padStart(2, "0"),
+    String(Math.floor((remaining % 60000) / 1000)).padStart(2, "0"),
+  ].join(":");
+
+  return <span className="offer-clock tabular-nums tracking-widest">{clock}</span>;
+}
+
 export default function WebsiteLiveStarter() {
   const [logoUrl] = useState("/logo.png");
   const [playNowColor, setPlayNowColor] = useState("#dc2626"); // Default red
@@ -18,7 +59,7 @@ export default function WebsiteLiveStarter() {
   const [relayCount, setRelayCount] = useState(1);
   const [urgencyAdOpen, setUrgencyAdOpen] = useState(true);
   const [urgencyAdHeight, setUrgencyAdHeight] = useState(0);
-  const [offerRemaining, setOfferRemaining] = useState(2 * 60 * 60 * 1000);
+  const [faqOpenItems, setFaqOpenItems] = useState({});
   const [offerGames] = useState(() => {
     const games = [
       "7 Burning HOT.png",
@@ -204,41 +245,7 @@ export default function WebsiteLiveStarter() {
     return () => observer.disconnect();
   }, [showUrgencyAd]);
 
-  useEffect(() => {
-    const storageKey = "juwa-offer-ends";
-    const freshEnd = () => Date.now() + (2 * 60 * 60 + 15 * 60) * 1000;
-    const readEnd = () => {
-      try {
-        const stored = Number(sessionStorage.getItem(storageKey));
-        if (stored > Date.now()) return stored;
-      } catch {
-        /* private mode can block storage */
-      }
-      const end = freshEnd();
-      try { sessionStorage.setItem(storageKey, String(end)); } catch { /* ignore */ }
-      return end;
-    };
-    let endsAt = readEnd();
-    const tick = () => {
-      let left = endsAt - Date.now();
-      if (left <= 0) {
-        endsAt = Date.now() + 45 * 60 * 1000;
-        try { sessionStorage.setItem(storageKey, String(endsAt)); } catch { /* ignore */ }
-        left = endsAt - Date.now();
-      }
-      setOfferRemaining(left);
-    };
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
   const offerIconLoop = [...offerGames, ...offerGames];
-  const offerClock = [
-    String(Math.floor(offerRemaining / 3600000)).padStart(2, "0"),
-    String(Math.floor((offerRemaining % 3600000) / 60000)).padStart(2, "0"),
-    String(Math.floor((offerRemaining % 60000) / 1000)).padStart(2, "0"),
-  ].join(":");
 
   // Update meta tags when route changes
   useEffect(() => {
@@ -579,7 +586,7 @@ export default function WebsiteLiveStarter() {
               Whether you're a fan of traditional slot machines, enjoy the action-packed excitement of fish shooting games, or prefer the strategic gameplay of keno, Juwa has something for every gaming enthusiast. Our mobile gaming platform provides a safe, secure, and enjoyable gaming experience where players can enjoy casino-style games, arcade games, and social gaming without any real-money gambling or cash payouts. Play free games on your smartphone or tablet.
             </p>
             <p>
-              To play Juwa777 games, download and install our app on your Android or iOS device. Once you have the app installed, you can access our entire game library and start playing. Simply download the app, create your free account, and begin exploring our vast collection of social gaming experiences. Browse our <a href="/games" onClick={(e) => { e.preventDefault(); navigate('games'); }} className="text-red-400 hover:text-red-300 underline">complete games library</a>, learn more <a href="/about" onClick={(e) => { e.preventDefault(); navigate('about'); }} className="text-red-400 hover:text-red-300 underline">about our platform</a>, check our <a href="/faq" onClick={(e) => { e.preventDefault(); navigate('faq'); }} className="text-red-400 hover:text-red-300 underline">FAQ page</a> for common questions, or <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="text-red-400 hover:text-red-300 underline">contact our support team</a> if you need help.
+              To play Juwa777 games, <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 underline">download and install our app</a> on your Android or iOS device. Once you have the app installed, you can access our entire game library and start playing. Simply download the app, create your free account, and begin exploring our vast collection of social gaming experiences. Browse our <a href="/games" onClick={(e) => { e.preventDefault(); navigate('games'); }} className="text-red-400 hover:text-red-300 underline">complete games library</a>, learn more <a href="/about" onClick={(e) => { e.preventDefault(); navigate('about'); }} className="text-red-400 hover:text-red-300 underline">about our platform</a>, check our <a href="/faq" onClick={(e) => { e.preventDefault(); navigate('faq'); }} className="text-red-400 hover:text-red-300 underline">FAQ page</a> for common questions, or <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="text-red-400 hover:text-red-300 underline">contact our support team</a> if you need help.
             </p>
           </div>
         </div>
@@ -844,7 +851,7 @@ export default function WebsiteLiveStarter() {
                 Download the App
               </h3>
               <p className="text-neutral-300 leading-relaxed">
-                Download and install the Juwa777 app on your Android or iOS device. Visit our website to get the download link for your device. The app is required to access and play all games. Our app is optimized for mobile devices, ensuring a smooth and responsive gaming experience on smartphones and tablets.
+                <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 underline">Download and install the Juwa777 app</a> on your Android or iOS device. Visit our website to get the download link for your device. The app is required to access and play all games. Our app is optimized for mobile devices, ensuring a smooth and responsive gaming experience on smartphones and tablets.
               </p>
             </div>
             <div className="bg-neutral-800 rounded-xl p-6">
@@ -979,12 +986,13 @@ export default function WebsiteLiveStarter() {
             Explore Juwa777 Games – Slots, Fish Games & Keno
           </h1>
           <p className="text-lg text-neutral-600 dark:text-neutral-300 mb-8 text-center max-w-3xl mx-auto">
-            Discover over 100 games available in the Juwa 777 app. Browse our selection of slots, fish shooting games, and keno for entertainment purposes only. Download the Juwa777 app to access the full games library on Android & iOS.
+            Discover over 100 games available in the Juwa 777 app. Browse our selection of slots, fish shooting games, and keno for entertainment purposes only. <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 hover:text-red-700 underline">Download the Juwa777 app</a> to access the full games library on Android & iOS.
           </p>
           <div className="text-center mb-8">
             <a 
-              href="/blog-download-juwa-777" 
-              onClick={(e) => { e.preventDefault(); navigate('blog-download-juwa-777'); }}
+              href="https://www.juwa3x.com/journal/juwa777-download-guide"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors"
             >
               Download Juwa777 App
@@ -996,7 +1004,7 @@ export default function WebsiteLiveStarter() {
             <div className="bg-neutral-50 dark:bg-neutral-900/50 rounded-xl p-6 md:p-8">
               <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white mb-4">Explore Our Free Social Gaming Collection</h2>
               <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
-                Juwa777 offers over 100 games in the app, featuring an extensive library of casino-style social games designed for entertainment purposes only. Our mobile gaming platform features three main categories: classic slot games, action-packed fish shooting games, and strategic keno games. All games are completely free to play. Download the Juwa 777 app to access and play all games on your Android or iOS device.
+                Juwa777 offers over 100 games in the app, featuring an extensive library of casino-style social games designed for entertainment purposes only. Our mobile gaming platform features three main categories: classic slot games, action-packed fish shooting games, and strategic keno games. All games are completely free to play. <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 hover:text-red-700 underline">Download the Juwa 777 app</a> to access and play all games on your Android or iOS device.
               </p>
               <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">
                 Whether you enjoy the spinning reels of slot machines, the fast-paced action of fish shooting games, or the strategic number selection of keno, our diverse game collection has something for every gaming enthusiast. Each game category offers unique gameplay mechanics, engaging graphics, and entertaining features that provide hours of fun. Experience the best in free social gaming.
@@ -1037,7 +1045,7 @@ export default function WebsiteLiveStarter() {
                   <div>
                     <h3 className="font-semibold text-neutral-900 dark:text-white mb-2">Download the App</h3>
                     <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed text-sm">
-                      First, download and install the Juwa 777 app on your Android or iOS device. The app is required to access and play all games. Visit our website to get the download link for your device.
+                      First, <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 hover:text-red-700 underline">download and install the Juwa 777 app</a> on your Android or iOS device. The app is required to access and play all games. Visit our website to get the download link for your device.
                     </p>
                   </div>
                 </div>
@@ -1140,7 +1148,7 @@ export default function WebsiteLiveStarter() {
                     <span className="text-red-600">✓</span> Easy App Access
                   </h3>
                   <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed text-sm">
-                    Download our mobile gaming app on your Android or iOS device to access all games. Once installed, you can start playing immediately. The mobile app provides optimized performance and the best gaming experience on smartphones and tablets.
+                    <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 hover:text-red-700 underline">Download our mobile gaming app</a> on your Android or iOS device to access all games. Once installed, you can start playing immediately. The mobile app provides optimized performance and the best gaming experience on smartphones and tablets.
                   </p>
                 </div>
                 <div>
@@ -1537,7 +1545,7 @@ export default function WebsiteLiveStarter() {
               <div>
                 <h3 className="font-semibold text-neutral-900 dark:text-white mb-2">Easy App Access</h3>
                 <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed text-sm">
-                  To play Juwa777 games, you'll need to download and install our app on your Android or iOS device. Once installed, you can access our entire game library and start playing. The app provides the best gaming experience with optimized performance.
+                  To play Juwa777 games, you'll need to <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 hover:text-red-700 underline">download and install our app</a> on your Android or iOS device. Once installed, you can access our entire game library and start playing. The app provides the best gaming experience with optimized performance.
                 </p>
               </div>
               <div>
@@ -4162,10 +4170,8 @@ export default function WebsiteLiveStarter() {
   };
 
   const FAQPage = () => {
-    const [openItems, setOpenItems] = useState({});
-
     const toggleItem = (index) => {
-      setOpenItems(prev => ({
+      setFaqOpenItems(prev => ({
         ...prev,
         [index]: !prev[index]
       }));
@@ -4194,7 +4200,8 @@ export default function WebsiteLiveStarter() {
       },
       {
         question: "How do I download Juwa 777?",
-        answer: "Most users receive Juwa 777 through a direct app link or APK provided by an agent or distributor. Visit our website to get the download link for your Android or iOS device. Once downloaded and installed, you can access our entire game library. All games are for entertainment purposes only. 18+ only."
+        answer: "Most users receive Juwa 777 through a direct app link or APK provided by an agent or distributor. Visit our website to get the download link for your Android or iOS device. Once downloaded and installed, you can access our entire game library. All games are for entertainment purposes only. 18+ only.",
+        guidePhrase: "get the download link"
       },
       {
         question: "Is Juwa777 available on Google Play?",
@@ -4222,7 +4229,8 @@ export default function WebsiteLiveStarter() {
       },
       {
         question: "Do I need to download an app to play Juwa777?",
-        answer: "Yes, you need to download and install the Juwa777 app on your Android or iOS device to play games. The app is required to access our game library. Visit our website to get the download link for your device. Once installed, you can start playing all games immediately."
+        answer: "Yes, you need to download and install the Juwa777 app on your Android or iOS device to play games. The app is required to access our game library. Visit our website to get the download link for your device. Once installed, you can start playing all games immediately.",
+        guidePhrase: "download and install the Juwa777 app"
       },
       {
         question: "What types of games does Juwa777 offer?",
@@ -4242,7 +4250,8 @@ export default function WebsiteLiveStarter() {
       },
       {
         question: "How do I get started with Juwa777?",
-        answer: "Getting started with Juwa777 is simple. First, download and install the Juwa777 app on your Android or iOS device. Visit our website to get the download link. Once the app is installed, browse our game collection and select any game you'd like to play. All games are free to access and require no registration or payment. Simply click on a game and start playing immediately. For more detailed instructions, check our blog posts or contact our support team."
+        answer: "Getting started with Juwa777 is simple. First, download and install the Juwa777 app on your Android or iOS device. Visit our website to get the download link. Once the app is installed, browse our game collection and select any game you'd like to play. All games are free to access and require no registration or payment. Simply click on a game and start playing immediately. For more detailed instructions, check our blog posts or contact our support team.",
+        guidePhrase: "download and install the Juwa777 app"
       },
       {
         question: "Are there any age restrictions for Juwa777?",
@@ -4356,7 +4365,7 @@ export default function WebsiteLiveStarter() {
                 <section id="juwa-777-download" className="bg-neutral-50 dark:bg-neutral-900/50 rounded-xl p-6 md:p-8">
                   <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white mb-4">Download Juwa 777 App</h2>
                   <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
-                    To download Juwa 777, visit our website and get the download link for your device. The app is available for both Android and iOS devices. Most users receive the app through a direct download link or APK file provided by a distributor or agent.
+                    <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">To download Juwa 777</a>, visit our website and get the download link for your device. The app is available for both Android and iOS devices. Most users receive the app through a direct download link or APK file provided by a distributor or agent.
                   </p>
                   <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
                     The Juwa777 app is not always available in official app stores like Google Play or Apple App Store, which is why direct download links are commonly used. Once downloaded, follow the installation instructions for your device type.
@@ -4373,7 +4382,7 @@ export default function WebsiteLiveStarter() {
                     </ul>
                   </div>
                   <div className="mt-4">
-                    <a href="/blog-download-juwa-777" onClick={(e) => { e.preventDefault(); navigate('blog-download-juwa-777'); }} className="text-red-600 hover:text-red-700 underline font-semibold">Complete Download Guide →</a>
+                    <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline font-semibold">Complete Download Guide →</a>
                   </div>
                 </section>
 
@@ -4443,16 +4452,24 @@ export default function WebsiteLiveStarter() {
                   </h3>
                   <div className="flex-shrink-0">
                     <span className={`text-lg font-normal transition-colors duration-200 ${
-                      openItems[index] ? 'text-neutral-900 dark:text-white' : 'text-neutral-600 dark:text-neutral-300'
+                      faqOpenItems[index] ? 'text-neutral-900 dark:text-white' : 'text-neutral-600 dark:text-neutral-300'
                     }`}>
-                      {openItems[index] ? '−' : '+'}
+                      {faqOpenItems[index] ? '−' : '+'}
                     </span>
               </div>
                 </button>
-                {openItems[index] && (
+                {faqOpenItems[index] && (
                   <div className="pt-3">
                     <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                      {item.answer}
+                      {item.guidePhrase && item.answer.includes(item.guidePhrase) ? (
+                        <>
+                          {item.answer.slice(0, item.answer.indexOf(item.guidePhrase))}
+                          <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">
+                            {item.guidePhrase}
+                          </a>
+                          {item.answer.slice(item.answer.indexOf(item.guidePhrase) + item.guidePhrase.length)}
+                        </>
+                      ) : item.answer}
                     </p>
               </div>
                 )}
@@ -4734,7 +4751,7 @@ export default function WebsiteLiveStarter() {
                 <div className="text-[13px] font-black uppercase leading-none tracking-wide text-white md:text-lg">Limited Time Offer</div>
                 <div className="mt-0.5 text-[11px] font-semibold leading-tight text-white md:text-[13px]">Don't miss the opportunity to grab your welcome bonus.</div>
                 <div className="mt-0.5 text-[11px] font-bold text-amber-200 md:text-xs">
-                  Ends in <span className="offer-clock tabular-nums tracking-widest">{offerClock}</span>
+                  Ends in <OfferClock />
                 </div>
               </div>
               <span className="ml-auto mr-7 inline-flex rounded-md bg-red-600 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg md:mr-8 md:px-5 md:py-2 md:text-sm">
