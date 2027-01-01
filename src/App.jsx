@@ -586,7 +586,7 @@ export default function WebsiteLiveStarter() {
               Whether you're a fan of traditional slot machines, enjoy the action-packed excitement of fish shooting games, or prefer the strategic gameplay of keno, Juwa has something for every gaming enthusiast. Our mobile gaming platform provides a safe, secure, and enjoyable gaming experience where players can enjoy casino-style games, arcade games, and social gaming without any real-money gambling or cash payouts. Play free games on your smartphone or tablet.
             </p>
             <p>
-              To play Juwa777 games, <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 underline">download and install our app</a> on your Android or iOS device. Once you have the app installed, you can access our entire game library and start playing. Simply download the app, create your free account, and begin exploring our vast collection of social gaming experiences. Browse our <a href="/games" onClick={(e) => { e.preventDefault(); navigate('games'); }} className="text-red-400 hover:text-red-300 underline">complete games library</a>, learn more <a href="/about" onClick={(e) => { e.preventDefault(); navigate('about'); }} className="text-red-400 hover:text-red-300 underline">about our platform</a>, check our <a href="/faq" onClick={(e) => { e.preventDefault(); navigate('faq'); }} className="text-red-400 hover:text-red-300 underline">FAQ page</a> for common questions, or <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="text-red-400 hover:text-red-300 underline">contact our support team</a> if you need help.
+              To play Juwa777 games, download and install our app on your Android or iOS device. Once you have the app installed, you can access our entire game library and start playing. Simply download the app, create your free account, and begin exploring our vast collection of social gaming experiences. Browse our <a href="/games" onClick={(e) => { e.preventDefault(); navigate('games'); }} className="text-red-400 hover:text-red-300 underline">complete games library</a>, learn more <a href="/about" onClick={(e) => { e.preventDefault(); navigate('about'); }} className="text-red-400 hover:text-red-300 underline">about our platform</a>, check our <a href="/faq" onClick={(e) => { e.preventDefault(); navigate('faq'); }} className="text-red-400 hover:text-red-300 underline">FAQ page</a> for common questions, or <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="text-red-400 hover:text-red-300 underline">contact our support team</a> if you need help.
             </p>
           </div>
         </div>
@@ -851,7 +851,7 @@ export default function WebsiteLiveStarter() {
                 Download the App
               </h3>
               <p className="text-neutral-300 leading-relaxed">
-                <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 underline">Download and install the Juwa777 app</a> on your Android or iOS device. Visit our website to get the download link for your device. The app is required to access and play all games. Our app is optimized for mobile devices, ensuring a smooth and responsive gaming experience on smartphones and tablets.
+                Download and install the Juwa777 app on your Android or iOS device. Visit our website to get the download link for your device. The app is required to access and play all games. Our app is optimized for mobile devices, ensuring a smooth and responsive gaming experience on smartphones and tablets.
               </p>
             </div>
             <div className="bg-neutral-800 rounded-xl p-6">
@@ -986,11 +986,11 @@ export default function WebsiteLiveStarter() {
             Explore Juwa777 Games – Slots, Fish Games & Keno
           </h1>
           <p className="text-lg text-neutral-600 dark:text-neutral-300 mb-8 text-center max-w-3xl mx-auto">
-            Discover over 100 games available in the Juwa 777 app. Browse our selection of slots, fish shooting games, and keno for entertainment purposes only. <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 hover:text-red-700 underline">Download the Juwa777 app</a> to access the full games library on Android & iOS.
+            Discover over 100 games available in the Juwa 777 app. Browse our selection of slots, fish shooting games, and keno for entertainment purposes only. Download the Juwa777 app to access the full games library on Android & iOS.
           </p>
           <div className="text-center mb-8">
             <a 
-              href="https://www.juwa3x.com/journal/juwa777-download-guide"
+              href="https://dl.juwa777.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors"
@@ -1004,7 +1004,7 @@ export default function WebsiteLiveStarter() {
             <div className="bg-neutral-50 dark:bg-neutral-900/50 rounded-xl p-6 md:p-8">
               <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white mb-4">Explore Our Free Social Gaming Collection</h2>
               <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
-                Juwa777 offers over 100 games in the app, featuring an extensive library of casino-style social games designed for entertainment purposes only. Our mobile gaming platform features three main categories: classic slot games, action-packed fish shooting games, and strategic keno games. All games are completely free to play. <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 hover:text-red-700 underline">Download the Juwa 777 app</a> to access and play all games on your Android or iOS device.
+                Juwa777 offers over 100 games in the app, featuring an extensive library of casino-style social games designed for entertainment purposes only. Our mobile gaming platform features three main categories: classic slot games, action-packed fish shooting games, and strategic keno games. All games are completely free to play. Download the Juwa 777 app to access and play all games on your Android or iOS device.
               </p>
               <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">
                 Whether you enjoy the spinning reels of slot machines, the fast-paced action of fish shooting games, or the strategic number selection of keno, our diverse game collection has something for every gaming enthusiast. Each game category offers unique gameplay mechanics, engaging graphics, and entertaining features that provide hours of fun. Experience the best in free social gaming.
@@ -1045,7 +1045,7 @@ export default function WebsiteLiveStarter() {
                   <div>
                     <h3 className="font-semibold text-neutral-900 dark:text-white mb-2">Download the App</h3>
                     <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed text-sm">
-                      First, <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 hover:text-red-700 underline">download and install the Juwa 777 app</a> on your Android or iOS device. The app is required to access and play all games. Visit our website to get the download link for your device.
+                      First, download and install the Juwa 777 app on your Android or iOS device. The app is required to access and play all games. Visit our website to get the download link for your device.
                     </p>
                   </div>
                 </div>
@@ -1148,7 +1148,7 @@ export default function WebsiteLiveStarter() {
                     <span className="text-red-600">✓</span> Easy App Access
                   </h3>
                   <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed text-sm">
-                    <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 hover:text-red-700 underline">Download our mobile gaming app</a> on your Android or iOS device to access all games. Once installed, you can start playing immediately. The mobile app provides optimized performance and the best gaming experience on smartphones and tablets.
+                    Download our mobile gaming app on your Android or iOS device to access all games. Once installed, you can start playing immediately. The mobile app provides optimized performance and the best gaming experience on smartphones and tablets.
                   </p>
                 </div>
                 <div>
@@ -1454,7 +1454,7 @@ export default function WebsiteLiveStarter() {
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">
+                  <a href="/faq#juwa777-login" onClick={(e) => { e.preventDefault(); navigate('faq'); setTimeout(() => { const el = document.getElementById('juwa777-login'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }} className="text-red-600 hover:text-red-700 underline">
                     How to Login to Juwa777
                   </a>
                 </li>
@@ -1545,7 +1545,7 @@ export default function WebsiteLiveStarter() {
               <div>
                 <h3 className="font-semibold text-neutral-900 dark:text-white mb-2">Easy App Access</h3>
                 <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed text-sm">
-                  To play Juwa777 games, you'll need to <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 dark:text-red-400 hover:text-red-700 underline">download and install our app</a> on your Android or iOS device. Once installed, you can access our entire game library and start playing. The app provides the best gaming experience with optimized performance.
+                  To play Juwa777 games, you'll need to download and install our app on your Android or iOS device. Once installed, you can access our entire game library and start playing. The app provides the best gaming experience with optimized performance.
                 </p>
               </div>
               <div>
@@ -1799,7 +1799,7 @@ export default function WebsiteLiveStarter() {
         {/* Introduction */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
           <p className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            Get ready to experience the ultimate social casino gaming platform with Juwa 777. This comprehensive guide will walk you through <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">downloading and installing the latest version of the Juwa 777 application</a> on both Android and iOS devices. Whether you're a first-time user or looking to update to the newest release, we've got you covered with detailed, step-by-step instructions.
+            Get ready to experience the ultimate social casino gaming platform with Juwa 777. This comprehensive guide will walk you through downloading and installing the latest version of the Juwa 777 application on both Android and iOS devices. Whether you're a first-time user or looking to update to the newest release, we've got you covered with detailed, step-by-step instructions.
           </p>
         </div>
 
@@ -1845,9 +1845,8 @@ export default function WebsiteLiveStarter() {
             <ul className="space-y-2">
               <li>
                 <a 
-                  href="https://www.juwa3x.com/journal/juwa777-download-guide"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/faq#juwa777-login" 
+                  onClick={(e) => { e.preventDefault(); navigate('faq'); setTimeout(() => { const el = document.getElementById('juwa777-login'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }}
                   className="text-red-600 hover:text-red-700 underline"
                 >
                   How to Login to Juwa777
@@ -1931,7 +1930,7 @@ export default function WebsiteLiveStarter() {
           <Card className="border border-neutral-200/60 dark:border-neutral-800/60">
             <CardContent className="p-6">
               <p className="text-neutral-700 dark:text-neutral-300 mb-4 leading-relaxed">
-                For iOS users, the installation process follows a similar pattern but with platform-specific considerations. <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">Download the iOS version</a> directly from our official website. After downloading, you may need to manually trust the application in your iPhone's Settings under General, then Device Management or Profiles & Device Management. Follow the on-screen prompts to complete the installation and begin your gaming journey.
+                For iOS users, the installation process follows a similar pattern but with platform-specific considerations. Download the iOS version directly from our official website. After downloading, you may need to manually trust the application in your iPhone's Settings under General, then Device Management or Profiles & Device Management. Follow the on-screen prompts to complete the installation and begin your gaming journey.
               </p>
               
               {/* iOS Installation Video */}
@@ -1976,7 +1975,7 @@ export default function WebsiteLiveStarter() {
             Android Installation Process
           </h2>
           <p className="text-neutral-700 dark:text-neutral-300 mb-6 leading-relaxed">
-            Installing Juwa 777 on your device is straightforward and secure when you follow the <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">how to download Juwa 777</a> steps from our official source. Follow these detailed steps to get started with the latest version of the application.
+            Installing Juwa 777 on your device is straightforward and secure when downloaded from our official source. Follow these detailed steps to get started with the latest version of the application.
           </p>
 
           {/* Step 1 */}
@@ -1992,7 +1991,7 @@ export default function WebsiteLiveStarter() {
                     Download the APK File
                   </h3>
                   <p className="text-neutral-700 dark:text-neutral-300 mb-4 leading-relaxed">
-                    Click the download button provided on this page to obtain the latest version of the Juwa 777 APK file. Ensure you're <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">downloading from our official website</a> to guarantee you receive the authentic, verified application. The download typically takes just a few moments depending on your internet connection speed.
+                    Click the download button provided on this page to obtain the latest version of the Juwa 777 APK file. Ensure you're downloading from our official website to guarantee you receive the authentic, verified application. The download typically takes just a few moments depending on your internet connection speed.
                   </p>
                   <div className="mt-4">
                     <Button 
@@ -2236,7 +2235,7 @@ export default function WebsiteLiveStarter() {
         {/* Introduction */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
           <p className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            Juwa 777 offers generous bonus opportunities designed to enhance your gaming experience and maximize your bankroll. Whether you're a new player looking to <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">get started</a> or a returning member seeking additional value, understanding the available bonuses and their terms is essential for making the most of your gameplay. This comprehensive guide covers all the bonus offers, how they work, and what you need to know about wagering requirements.
+            Juwa 777 offers generous bonus opportunities designed to enhance your gaming experience and maximize your bankroll. Whether you're a new player looking to get started or a returning member seeking additional value, understanding the available bonuses and their terms is essential for making the most of your gameplay. This comprehensive guide covers all the bonus offers, how they work, and what you need to know about wagering requirements.
           </p>
         </div>
 
@@ -2872,7 +2871,7 @@ export default function WebsiteLiveStarter() {
         {/* Introduction */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
           <p className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            After successfully <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">downloading and installing the Juwa 777 app</a>, you may encounter some common issues or want to optimize your experience for the best performance. This comprehensive troubleshooting guide covers the most frequent problems users face, along with proven solutions and optimization tips to ensure smooth gameplay and maximum enjoyment of your Juwa 777 experience.
+            After successfully downloading and installing the Juwa 777 app, you may encounter some common issues or want to optimize your experience for the best performance. This comprehensive troubleshooting guide covers the most frequent problems users face, along with proven solutions and optimization tips to ensure smooth gameplay and maximum enjoyment of your Juwa 777 experience.
           </p>
         </div>
 
@@ -2919,7 +2918,7 @@ export default function WebsiteLiveStarter() {
                 <ul className="text-sm text-orange-800 dark:text-orange-200 space-y-1 list-disc list-inside">
                   <li>Check available storage space (app requires at least 100MB free)</li>
                   <li>Verify your Android version is 7.0 or higher</li>
-                  <li>Delete the corrupted APK and <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="underline font-semibold">download a fresh copy</a> from the official source</li>
+                  <li>Delete the corrupted APK and download a fresh copy from the official source</li>
                   <li>Clear your device's cache and try again</li>
                   <li>Restart your device and attempt installation once more</li>
                 </ul>
@@ -3494,7 +3493,7 @@ export default function WebsiteLiveStarter() {
                 And the journey is not over yet. Juwa777 continues to grow and evolve, bringing new games and features to players across the United States.
               </p>
               <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">Check out Juwa777 today</a> and be part of the next chapter of Juwa's story.
+                Check out Juwa777 today and be part of the next chapter of Juwa's story.
               </p>
             </CardContent>
           </Card>
@@ -3641,7 +3640,7 @@ export default function WebsiteLiveStarter() {
         {/* Introduction */}
         <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
           <p className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            Juwa2, also known as Juwa2.0, is a popular social gaming platform that offers an extensive collection of casino-style games including slots, fish shooting games, and keno. This guide covers <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">how to get started</a>, plus platform features, games, and promotions.
+            Juwa2, also known as Juwa2.0, is a popular social gaming platform that offers an extensive collection of casino-style games including slots, fish shooting games, and keno. This guide covers how to get started, plus platform features, games, and promotions.
           </p>
         </div>
 
@@ -4200,8 +4199,7 @@ export default function WebsiteLiveStarter() {
       },
       {
         question: "How do I download Juwa 777?",
-        answer: "Most users receive Juwa 777 through a direct app link or APK provided by an agent or distributor. Visit our website to get the download link for your Android or iOS device. Once downloaded and installed, you can access our entire game library. All games are for entertainment purposes only. 18+ only.",
-        guidePhrase: "get the download link"
+        answer: "Most users receive Juwa 777 through a direct app link or APK provided by an agent or distributor. Visit our website to get the download link for your Android or iOS device. Once downloaded and installed, you can access our entire game library. All games are for entertainment purposes only. 18+ only."
       },
       {
         question: "Is Juwa777 available on Google Play?",
@@ -4229,8 +4227,7 @@ export default function WebsiteLiveStarter() {
       },
       {
         question: "Do I need to download an app to play Juwa777?",
-        answer: "Yes, you need to download and install the Juwa777 app on your Android or iOS device to play games. The app is required to access our game library. Visit our website to get the download link for your device. Once installed, you can start playing all games immediately.",
-        guidePhrase: "download and install the Juwa777 app"
+        answer: "Yes, you need to download and install the Juwa777 app on your Android or iOS device to play games. The app is required to access our game library. Visit our website to get the download link for your device. Once installed, you can start playing all games immediately."
       },
       {
         question: "What types of games does Juwa777 offer?",
@@ -4250,8 +4247,7 @@ export default function WebsiteLiveStarter() {
       },
       {
         question: "How do I get started with Juwa777?",
-        answer: "Getting started with Juwa777 is simple. First, download and install the Juwa777 app on your Android or iOS device. Visit our website to get the download link. Once the app is installed, browse our game collection and select any game you'd like to play. All games are free to access and require no registration or payment. Simply click on a game and start playing immediately. For more detailed instructions, check our blog posts or contact our support team.",
-        guidePhrase: "download and install the Juwa777 app"
+        answer: "Getting started with Juwa777 is simple. First, download and install the Juwa777 app on your Android or iOS device. Visit our website to get the download link. Once the app is installed, browse our game collection and select any game you'd like to play. All games are free to access and require no registration or payment. Simply click on a game and start playing immediately. For more detailed instructions, check our blog posts or contact our support team."
       },
       {
         question: "Are there any age restrictions for Juwa777?",
@@ -4357,7 +4353,7 @@ export default function WebsiteLiveStarter() {
                     </ul>
                   </div>
                   <div className="mt-4">
-                    <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">How to Login to Juwa777</a> | <a href="/blog-download-juwa-777" onClick={(e) => { e.preventDefault(); navigate('blog-download-juwa-777'); }} className="text-red-600 hover:text-red-700 underline">Download Juwa 777 app</a> | <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="text-red-600 hover:text-red-700 underline">Get login help</a>
+                    <a href="/blog-download-juwa-777" onClick={(e) => { e.preventDefault(); navigate('blog-download-juwa-777'); }} className="text-red-600 hover:text-red-700 underline">Download Juwa 777 app</a> | <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="text-red-600 hover:text-red-700 underline">Get login help</a>
                   </div>
                 </section>
 
@@ -4365,7 +4361,7 @@ export default function WebsiteLiveStarter() {
                 <section id="juwa-777-download" className="bg-neutral-50 dark:bg-neutral-900/50 rounded-xl p-6 md:p-8">
                   <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white mb-4">Download Juwa 777 App</h2>
                   <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
-                    <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">To download Juwa 777</a>, visit our website and get the download link for your device. The app is available for both Android and iOS devices. Most users receive the app through a direct download link or APK file provided by a distributor or agent.
+                    To download Juwa 777, visit our website and get the download link for your device. The app is available for both Android and iOS devices. Most users receive the app through a direct download link or APK file provided by a distributor or agent.
                   </p>
                   <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
                     The Juwa777 app is not always available in official app stores like Google Play or Apple App Store, which is why direct download links are commonly used. Once downloaded, follow the installation instructions for your device type.
@@ -4382,8 +4378,11 @@ export default function WebsiteLiveStarter() {
                     </ul>
                   </div>
                   <div className="mt-4">
-                    <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline font-semibold">Complete Download Guide →</a>
+                    <a href="/blog-download-juwa-777" onClick={(e) => { e.preventDefault(); navigate('blog-download-juwa-777'); }} className="text-red-600 hover:text-red-700 underline font-semibold">Complete Download Guide →</a>
                   </div>
+                  <p className="text-neutral-700 dark:text-neutral-300 leading-relaxed mt-4">
+                    For additional Android and iPhone installation guidance, you can also refer to the <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">JUWA3X installation guide</a>.
+                  </p>
                 </section>
 
                 {/* Juwa Admin Login Section - COLLAPSED (using details) */}
@@ -4461,15 +4460,7 @@ export default function WebsiteLiveStarter() {
                 {faqOpenItems[index] && (
                   <div className="pt-3">
                     <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                      {item.guidePhrase && item.answer.includes(item.guidePhrase) ? (
-                        <>
-                          {item.answer.slice(0, item.answer.indexOf(item.guidePhrase))}
-                          <a href="https://www.juwa3x.com/journal/juwa777-download-guide" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:text-red-700 underline">
-                            {item.guidePhrase}
-                          </a>
-                          {item.answer.slice(item.answer.indexOf(item.guidePhrase) + item.guidePhrase.length)}
-                        </>
-                      ) : item.answer}
+                      {item.answer}
                     </p>
               </div>
                 )}
